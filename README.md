@@ -15,9 +15,6 @@ React + JavaScript + CSS Modules, con Vite. Reproduce el diseño de Figma del po
 
 Todos están en `src/config/links.js`. Un valor `null` se muestra como "Enlace pendiente".
 
-Pendiente de configurar:
-
-- **CV**: copia el PDF en `public/` y escribe `'./nombre.pdf'` en `resumeFile`. Aparecerá el botón "Descargar CV" en Inicio.
 
 ## Dónde cambiar cada cosa
 
