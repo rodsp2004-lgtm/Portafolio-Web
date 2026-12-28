@@ -1,0 +1,79 @@
+/* Tokens extraídos del archivo de Figma. */
+:root {
+  /* Paleta */
+  --color-background: #050505;
+  --color-foreground: #ffffff;
+  --color-accent: #d4af37;
+
+  /* Opacidades del blanco usadas en el diseño */
+  --color-text-strong: rgb(255 255 255 / 95%);
+  --color-text-soft: rgb(255 255 255 / 75%);
+  --color-text-muted: rgb(255 255 255 / 65%);
+  --color-text-label: rgb(255 255 255 / 60%);
+  --color-border-button: rgb(255 255 255 / 50%);
+  --color-line-constellation: rgb(255 255 255 / 30%);
+  --color-line-timeline: rgb(255 255 255 / 25%);
+  --color-divider: rgb(255 255 255 / 18%);
+  --color-border-image: rgb(255 255 255 / 15%);
+  --shadow-accent: 0 0 36px rgb(212 175 55 / 45%);
+
+  /* Tipografías */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-heading: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  /* Escala tipográfica (móvil) */
+  --text-display: min(13vw, 5.5rem);
+  --text-title: 2.875rem;
+  --text-project: 2.625rem;
+  --text-lead: 1.25rem;
+  --text-intro: 1.125rem;
+  --text-body: 1.0625rem;
+
+  /* Espaciado (móvil) */
+  --page-gutter: 1.5rem;
+  --section-padding: 5.5rem;
+  --content-width: 75rem;
+
+  /* Movimiento: duraciones del prototipo, salvo botones y acciones (más suaves) */
+  --ease-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-micro: 200ms;
+  --duration-action: 400ms;
+  --duration-card: 350ms;
+  --duration-skill: 400ms;
+  --duration-button: 750ms;
+  --duration-dissolve: 500ms;
+}
+
+/* Tablet */
+@media (min-width: 640px) {
+  :root {
+    --text-title: 3.5rem;
+    --text-project: 3rem;
+    --text-lead: 1.375rem;
+    --text-intro: 1.25rem;
+    --text-body: 1.125rem;
+    --page-gutter: 3rem;
+    --section-padding: 7rem;
+  }
+}
+
+/* Teléfonos en horizontal */
+@media (max-height: 500px) and (max-width: 1023px) {
+  :root {
+    --section-padding: 4.5rem;
+  }
+}
+
+/* Laptop y escritorio: crece de forma fluida hasta las medidas de Figma a 1440 px */
+@media (min-width: 1024px) {
+  :root {
+    --text-display: clamp(4.75rem, 7.78vw, 7rem);
+    --text-title: clamp(3.5rem, 4.73vw, 4.25rem);
+    --text-project: clamp(2.75rem, 3.89vw, 3.5rem);
+    --text-lead: clamp(1.25rem, 1.67vw, 1.5rem);
+    --page-gutter: clamp(3.5rem, 7.77vw, 7rem); /* 120 px de Figma menos la barra de desplazamiento */
+    --section-padding: clamp(7rem, 9.73vw, 8.75rem);
+  }
+}

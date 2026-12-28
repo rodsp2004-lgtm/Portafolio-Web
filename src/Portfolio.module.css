@@ -1,0 +1,9 @@
+.portfolio {
+  animation: appear var(--duration-dissolve) var(--ease-out-cubic);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

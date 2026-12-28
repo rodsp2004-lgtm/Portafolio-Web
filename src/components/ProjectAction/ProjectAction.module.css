@@ -1,0 +1,101 @@
+.action {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 0.5rem;
+}
+
+.circle {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 1px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  transition:
+    background-color var(--duration-action) var(--ease-soft),
+    color var(--duration-action) var(--ease-soft);
+}
+
+.circle svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.label {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.note {
+  display: block;
+  color: var(--color-text-label);
+  font-size: 0.8125rem;
+}
+
+.pending .circle {
+  border-color: var(--color-border-button);
+  color: var(--color-border-button);
+}
+
+.pending .label {
+  color: var(--color-text-soft);
+}
+
+a.action:active .circle {
+  background: var(--color-accent);
+  color: var(--color-background);
+}
+
+@media (hover: hover) {
+  a.action:hover .circle {
+    background: var(--color-accent);
+    color: var(--color-background);
+  }
+}
+
+/* Móvil: compacta para que ambas acciones compartan fila */
+@media (max-width: 639px) {
+  .action {
+    gap: 0.625rem;
+  }
+
+  .circle {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .circle svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .label {
+    font-size: 0.875rem;
+  }
+
+  .note {
+    font-size: 0.75rem;
+  }
+}
+
+/* Escritorio con cursor: tamaño y disposición de Figma sobre la imagen */
+@media (hover: hover) and (min-width: 1024px) {
+  .action {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .circle {
+    width: 4.75rem;
+    height: 4.75rem;
+  }
+
+  .circle svg {
+    width: 2rem;
+    height: 2rem;
+  }
+}

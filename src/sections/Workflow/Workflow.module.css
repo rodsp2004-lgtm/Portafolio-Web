@@ -1,0 +1,130 @@
+.layout {
+  display: grid;
+  gap: clamp(3rem, 5vw, 4.5rem);
+}
+
+.heading {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.intro {
+  color: var(--color-text-soft);
+  font-family: var(--font-heading);
+  font-size: var(--text-intro);
+}
+
+.step {
+  position: relative;
+}
+
+/* Trazo y estrella de cada paso */
+.step::before,
+.step::after {
+  content: '';
+  position: absolute;
+}
+
+.step::before {
+  background: var(--color-line-timeline);
+}
+
+.step::after {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-foreground);
+}
+
+.step:last-child::after {
+  background: var(--color-accent);
+}
+
+.number {
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.description {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* Móvil: línea de tiempo vertical */
+@media (max-width: 639px) {
+  .step {
+    display: grid;
+    grid-template-columns: 1.5rem 1fr;
+    gap: 0.75rem;
+    padding: 0 0 2rem 1.75rem;
+  }
+
+  .step::before {
+    top: 0.75rem;
+    bottom: -0.75rem;
+    left: 4px;
+    width: 1px;
+  }
+
+  .step::after {
+    top: 0.5rem;
+    left: 0;
+  }
+
+  .step:last-child {
+    padding-bottom: 0;
+  }
+
+  .step:last-child::before {
+    display: none;
+  }
+}
+
+/* Tablet y escritorio: trazo horizontal continuo */
+@media (min-width: 640px) {
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 3rem;
+  }
+
+  .step {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.75rem 2.5rem 0 0;
+  }
+
+  .step::before {
+    top: 5.5px;
+    right: 0;
+    left: 0;
+    height: 1px;
+  }
+
+  .step::after {
+    top: 1.5px;
+    left: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .heading {
+    grid-template-columns: minmax(0, 480fr) minmax(0, 600fr);
+    gap: clamp(3rem, 8.34vw, 7.5rem);
+  }
+
+  .steps {
+    grid-template-columns: repeat(5, 1fr);
+    row-gap: 3.5rem;
+  }
+
+  .step {
+    padding-right: clamp(1rem, 2.78vw, 2.5rem);
+  }
+}

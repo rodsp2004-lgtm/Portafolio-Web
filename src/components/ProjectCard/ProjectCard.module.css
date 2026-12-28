@@ -1,0 +1,112 @@
+.card {
+  display: grid;
+  gap: 2rem;
+}
+
+.media {
+  min-width: 0;
+}
+
+.frame {
+  position: relative;
+}
+
+.frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 720 / 354;
+  object-fit: cover;
+}
+
+.frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-border-image);
+  pointer-events: none;
+}
+
+/* Táctil y pantallas pequeñas: las acciones quedan siempre visibles */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem clamp(1rem, 4vw, 2rem);
+  margin-top: 1.25rem;
+}
+
+.text {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.title {
+  font-size: var(--text-project);
+}
+
+.description {
+  color: var(--color-text-soft);
+}
+
+/* Tablet: descripción y credenciales en dos columnas */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .text:has(.credentials) {
+    grid-template-columns: 1.1fr 1fr;
+    column-gap: 2.5rem;
+  }
+
+  .title {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Escritorio: imagen 720 + separación 80 + texto 400 */
+@media (min-width: 1024px) {
+  .card {
+    grid-template-columns: minmax(0, 720fr) minmax(0, 400fr);
+    align-items: start;
+    gap: clamp(2.5rem, 5.56vw, 5rem);
+  }
+}
+
+/* Escritorio con cursor: velo y acciones al pasar por la imagen */
+@media (hover: hover) and (min-width: 1024px) {
+  .media {
+    position: relative;
+  }
+
+  .actions {
+    position: absolute;
+    inset: 0;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 3.5rem;
+    margin: 0;
+    background: rgb(5 5 5 / 80%);
+    opacity: 0;
+    transition: opacity var(--duration-card) var(--ease-out-cubic);
+  }
+
+  .actions > * {
+    transform: translateY(1.25rem);
+    transition: transform var(--duration-card) var(--ease-out-cubic);
+  }
+
+  .media:hover .actions,
+  .media:focus-within .actions {
+    opacity: 1;
+  }
+
+  .media:hover .actions > *,
+  .media:focus-within .actions > * {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .actions > * {
+    transform: none;
+  }
+}

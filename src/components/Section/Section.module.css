@@ -1,0 +1,13 @@
+.section {
+  padding: var(--section-padding) var(--page-gutter);
+}
+
+.content {
+  width: 100%;
+  max-width: var(--content-width);
+  margin-inline: auto;
+}
+
+.title {
+  font-size: var(--text-title);
+}

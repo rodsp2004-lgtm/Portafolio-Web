@@ -1,0 +1,40 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3.5rem;
+  min-height: calc(min(100svh, 52.5rem) - 2 * var(--section-padding));
+}
+
+.title {
+  font-size: var(--text-display);
+  text-align: center;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.detail {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+/* Tablet: los tres botones comparten fila y se reparten el ancho */
+@media (min-width: 640px) {
+  .list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 14.5rem));
+    gap: clamp(1rem, 2.78vw, 2.5rem);
+  }
+}

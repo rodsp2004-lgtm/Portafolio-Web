@@ -1,0 +1,47 @@
+.field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--color-background);
+}
+
+/* Cada capa mide la pantalla más un mosaico completo; al desplazarse justo un
+   mosaico, el bucle no tiene cortes. En Figma: 6 pasos × 10 s = 60 s.
+   Es parte de la identidad del sitio: se mueve siempre, por decisión de diseño. */
+.layer {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(100% + var(--tile-height));
+  background-repeat: repeat;
+  background-position: 50% 0;
+  background-size: 1440px var(--tile-height);
+  animation: drift 60s linear infinite;
+  will-change: transform;
+}
+
+.far {
+  --tile-height: 1024px;
+  background-image: url('../../assets/stars/stars-far.svg');
+}
+
+.middle {
+  --tile-height: 1536px;
+  background-image: url('../../assets/stars/stars-middle.svg');
+}
+
+.near {
+  --tile-height: 2048px;
+  background-image: url('../../assets/stars/stars-near.svg');
+}
+
+.gold {
+  --tile-height: 1536px;
+  background-image: url('../../assets/stars/stars-gold.svg');
+}
+
+@keyframes drift {
+  to {
+    transform: translate3d(0, calc(-1 * var(--tile-height)), 0);
+  }
+}

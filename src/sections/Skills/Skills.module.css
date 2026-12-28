@@ -1,0 +1,16 @@
+.layout {
+  display: grid;
+  gap: clamp(2.5rem, 3.9vw, 3.5rem);
+}
+
+.list {
+  display: grid;
+  gap: 3.5rem;
+}
+
+@media (min-width: 1024px) {
+  .list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.25rem;
+  }
+}

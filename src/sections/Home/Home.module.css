@@ -1,0 +1,84 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3rem;
+  min-height: calc(100svh - 2 * var(--section-padding));
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(1.5rem, 2.23vw, 2rem);
+}
+
+.role {
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+  font-size: clamp(1.125rem, 1.53vw, 1.375rem);
+  font-weight: 700;
+}
+
+.name {
+  font-size: var(--text-display);
+}
+
+.name span {
+  display: block;
+  white-space: nowrap;
+}
+
+.tagline {
+  max-width: 35rem;
+  color: var(--color-text-soft);
+  font-family: var(--font-heading);
+  font-size: var(--text-intro);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Móvil y tablet: la constelación cierra la composición, a la derecha */
+.constellation {
+  align-self: flex-end;
+  width: min(62vw, 22rem);
+  margin-right: 0.5rem;
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .constellation {
+    flex-shrink: 0;
+    align-self: center;
+    width: clamp(18rem, 29.65vw, 26.6875rem);
+    margin-right: clamp(0rem, 1.15vw, 1.03rem);
+  }
+}
+
+/* Teléfonos en horizontal: poca altura, dos columnas */
+@media (max-width: 1023px) and (orientation: landscape) and (max-height: 500px) {
+  .layout {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .name {
+    font-size: min(8vw, 4rem);
+  }
+
+  .constellation {
+    align-self: center;
+    width: 26vw;
+  }
+}

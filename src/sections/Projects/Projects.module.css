@@ -1,0 +1,9 @@
+.layout {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.list {
+  display: grid;
+  gap: clamp(4.5rem, 10vw, 9rem);
+}

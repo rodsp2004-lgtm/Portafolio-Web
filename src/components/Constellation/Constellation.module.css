@@ -1,0 +1,69 @@
+/*
+ * Variables que puede definir el contenedor para iluminarla:
+ * --constellation-line, --star-scale, --main-star-scale, --star-glow, --main-star-glow
+ */
+.constellation {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.lines {
+  fill: none;
+  stroke: var(--constellation-line, var(--color-line-constellation));
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition:
+    stroke var(--duration-skill) var(--ease-out-cubic),
+    stroke-dashoffset 1400ms var(--ease-out-cubic) 150ms;
+}
+
+.star {
+  opacity: 0;
+  transition: opacity 500ms var(--ease-out-cubic) var(--star-delay);
+}
+
+.visible .lines {
+  stroke-dashoffset: 0;
+}
+
+.visible .star {
+  opacity: 1;
+}
+
+.core {
+  fill: var(--color-foreground);
+  transform: scale(var(--star-scale, 1));
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--duration-skill) var(--ease-out-cubic);
+}
+
+.main .core {
+  fill: var(--color-accent);
+  transform: scale(var(--main-star-scale, 1));
+}
+
+.glow {
+  opacity: var(--star-glow, 0);
+  transition: opacity var(--duration-skill) var(--ease-out-cubic);
+}
+
+.main .glow {
+  opacity: var(--main-star-glow, 0);
+}
+
+.glowStop {
+  stop-color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lines {
+    stroke-dashoffset: 0;
+    transition: stroke var(--duration-skill) var(--ease-out-cubic);
+  }
+
+  .core {
+    transition: none;
+  }
+}
