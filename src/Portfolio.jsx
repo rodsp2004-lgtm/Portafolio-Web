@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { About } from './sections/About/About';
 import { Contact } from './sections/Contact/Contact';
+import { Experience } from './sections/Experience/Experience';
 import { Home } from './sections/Home/Home';
 import { Projects } from './sections/Projects/Projects';
 import { Skills } from './sections/Skills/Skills';
@@ -22,6 +23,7 @@ export function Portfolio() {
       <Technologies />
       <Projects />
       <Workflow />
+      <Experience />
       <Skills />
       <Contact />
     </main>

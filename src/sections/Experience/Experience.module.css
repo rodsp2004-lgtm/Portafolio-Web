@@ -1,0 +1,61 @@
+.layout {
+  display: grid;
+  gap: clamp(2.5rem, 4.45vw, 4rem);
+}
+
+.job {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 2rem;
+  border-top: 1px solid var(--color-divider);
+}
+
+.heading {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.role {
+  font-size: var(--text-project);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.company {
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.duration {
+  color: var(--color-text-label);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.description {
+  color: var(--color-text-soft);
+  font-size: var(--text-lead);
+  font-weight: 300;
+  line-height: 1.45;
+}
+
+@media (min-width: 768px) {
+  .job {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+    padding-block: 2.5rem;
+  }
+}
+
+/* Escritorio: mismas columnas que IA & Workflow (480 + 120 + 600) */
+@media (min-width: 1024px) {
+  .job {
+    grid-template-columns: minmax(0, 480fr) minmax(0, 600fr);
+    gap: clamp(3rem, 8.34vw, 7.5rem);
+  }
+}

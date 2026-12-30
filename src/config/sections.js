@@ -5,6 +5,7 @@ export const SECTION_IDS = {
   technologies: 'tecnologias',
   projects: 'proyectos',
   workflow: 'ia-workflow',
+  experience: 'experiencia-laboral',
   skills: 'habilidades',
   contact: 'contacto',
 };
